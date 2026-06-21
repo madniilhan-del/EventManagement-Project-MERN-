@@ -1,6 +1,8 @@
-const nodemailer = require('nodemailer') ; 
-const dotenv = require('dotenv') ;
-dotenv.config();
+import nodemailer from 'nodemailer' ;
+
+import appConfig from '../config/config.js';
+
+
 
 
 
@@ -46,23 +48,28 @@ const sendOTPEmail= async (userEmail,otp,type)=>{
   try{
     //  const title = type === 'account_verification' ? 'Verify Your BookmyEvent  Account':'BookmyEvent  booking Verification' ;
 
-     const title;   
+     const title = function() {   
      if(type === 'account_verification'){
        title = 'Verify Your BookmyEvent  Account'
      }else{
        title = 'BookmyEvent booking verification'
      }
+    
+    } 
 
+    title()
       
     //  const msg = type === 'account_verification'?'Please use the Following OTP to Verify your BookmyEvent account' : 'Please use the Following OTP to Verify and Confirm your BookmyEvent account' 
-    
-     const msg ; 
+     const msg  = function(){ 
        if (type==='account_verification'){
           msg = 'Please use the Following OTP to Verify your BookmyEvent account'
        }else{
         msg = 'Please use the Following OTP to Verify and Confirm Your BookmyEvent account'
        }
-
+    
+      }
+       
+      msg()
 
 
      const mailOptions = {
@@ -98,6 +105,10 @@ const sendOTPEmail= async (userEmail,otp,type)=>{
 
     }
    
+
+
+
+  export default sendOTPEmail  
    
 
 

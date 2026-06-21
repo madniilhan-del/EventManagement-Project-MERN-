@@ -1,21 +1,21 @@
-const mongoose = require('mongoose'); 
+import mongoose, { model, mongo } from 'mongoose'
 
 
 const userSchema  = new mongoose.Schema({
-  name:{
-    type:String, 
-    required: true
+  username:{
+    type:String
+    ,required:[true,"Username is required"]
   },
   email:{
     type:String,
-    required: true,
-    unique:true
+    required:[true,"Email is Required"] ,
+    unique:[true,"Email must be Unique"]
   },
   password:{
     type:String,
-    required: true , 
-
-  },
+    required:[true,"Password is Required"],
+    minlength:[10,"password must be of 10 digits "]
+  } ,
   role: {
     type:String,
     enum:['user','admin'],
@@ -35,5 +35,9 @@ const userSchema  = new mongoose.Schema({
 
 
 
+const userModel = mongoose.model('user',userSchema);
 
-module.exports = mongoose.model('User',userSchema); /// here User means Model ka naam 
+export default userModel
+
+
+                   /// here User means Model ka naam 

@@ -1,18 +1,20 @@
-const express = require('express') ; 
-const dotenv = require('dotenv'); 
-
-
-const cors = require('cors');
-const mongoose = require('mongoose') ; 
-const authroutes = require('./routes/auth')
-
-
-
+import express from 'express' 
+import authRouter from './routes/auth.routes.js'
+import dotenv from 'dotenv'
+import cors from 'cors'
+import connectDB from './config/db.js'
+import morgan from 'morgan'
+import cookieParser from 'cookie-parser'
 dotenv.config()
+
+
+
 const app  = express(); 
 
 
 app.use(cors()) ; 
+app.use(cookieParser())
+app.use(morgan("dev"))
 app.use(express.json()); 
 app.use(express.urlencoded({extended:true})) ; 
 console.log(process.env.MONGODB_URL)
@@ -20,25 +22,13 @@ console.log(process.env.MONGODB_URL)
 
 /// routes 
 
-app.use('/api/auth',authroutes()); 
+app.use('/api/auth',authRouter); 
 
+
+
+connectDB()
 
 /// Connect to MongoDb 
-
-mongoose.connect(process.env.MONGODB_URL) 
-
-.then(()=>{
-  console.log(`Connected to MongoDB`);
-  
-})
-.catch((error)=>{
- 
-  console.log(`Error Connecting to MongoDB ${error}`); 
-  
-
-});
-
-
 
 
 

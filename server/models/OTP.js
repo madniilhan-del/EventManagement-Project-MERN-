@@ -1,4 +1,4 @@
-const mongoose = require('mongoose') ; 
+import mongoose, { mongo } from "mongoose"
 
 const otpSchema = new mongoose.Schema({
   email:{
@@ -33,4 +33,6 @@ const otpSchema = new mongoose.Schema({
 
 })
 
-module.exports =  mongoose.model('OTP', otpSchema)
+const otpModel = mongoose.model('otp',otpSchema)
+
+export default otpModel
