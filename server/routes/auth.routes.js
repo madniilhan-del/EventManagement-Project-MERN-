@@ -9,7 +9,9 @@ const authRouter = Router();
 authRouter.post('/register',authController.register)
 
 
-authRouter.post('/refreshtoken',authController.refreshtoken)
+authRouter.get('/refreshtoken',authController.refreshtoken)
+
+authRouter.get('/logout',authController.logOut)
 
 
 // routers.post('/verifyotp',verifyOTP); 
