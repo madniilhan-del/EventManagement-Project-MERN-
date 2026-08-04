@@ -1,6 +1,7 @@
 import mongoose, { model, mongo } from 'mongoose'
 
 
+
 const userSchema  = new mongoose.Schema({
   username:{
     type:String
@@ -24,6 +25,12 @@ const userSchema  = new mongoose.Schema({
   isVerified:{
     type:Boolean,
     default: false
+  },
+   resetPasswordToken:{
+    type:String,
+  },
+  resetPasswordExpires:{
+    type:Date,
   }
 
 

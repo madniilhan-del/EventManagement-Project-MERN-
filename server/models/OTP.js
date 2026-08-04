@@ -5,14 +5,20 @@ const otpSchema = new mongoose.Schema({
    type : String , 
    required: true
    },
+   user:{
+       type:mongoose.Schema.Types.ObjectId,
+       ref:"user",
+       required:[true,"User is Required"]
+
+   },
   
-   otp:{
+   otpHash:{
     type:String ,
-     required: true 
+     required: [true , "OTP is Required"] 
     } , 
     action:{
        type: String ,
-       enums:['account_verification' ,'event_booking'],
+       enum:['account_verification' ,'event_booking'],
        required:true
  
      } ,
@@ -31,6 +37,8 @@ const otpSchema = new mongoose.Schema({
 
 
 
+},{
+  timestamps:true
 })
 
 const otpModel = mongoose.model('otp',otpSchema)
