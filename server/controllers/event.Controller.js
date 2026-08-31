@@ -1,5 +1,5 @@
-import { errorMonitor } from "nodemailer/lib/xoauth2/index.js";
-import appConfig from "../config/config";
+
+
 import eventModel from "../models/event.model.js";
 
 
@@ -8,10 +8,16 @@ export const  getEvents = async (req,res)=>{
   try {
 
     const filters = {};
-    if(req.filters.category)filters.category = req.query.category ; 
-    if(req.query.search)filters.name = {$regex:req.query.search,$options:'i'};
+    if(req.query.category)filters.category = req.query.category ; 
+    if(req.query.search)filters.title = {$regex:req.query.search,$options:'i'};
      
-    const events = await Event.find(filters).populate('createdBy','name email');
+    const events = await eventModel.find(filters).populate('createdBy','name email');
+
+      if (!events) {
+      return res.status(404).json({
+        message: 'Event Not Found'
+      });
+    }
     res.json(events)
     
   } catch (error) {
@@ -35,13 +41,10 @@ try {
       message:'Event Not Found'
     }
     );
-    res.json(event)
   } 
-
-
-
- 
- 
+  
+  
+  res.json(event)
 
 } catch (error) {
     return res.status(500).json({
@@ -54,7 +57,11 @@ try {
 
 export const CreateEvent = async (req,res)=>{
   try {
-      const {title,description,date,location,category,totalSeats,ticketPeice,image} = req.body;
+    console.log("========== CREATE EVENT ==========");
+     console.log("USER:", req.user);
+    console.log("BODY:", req.body);
+      const {title,description,date,location,category,totalSeats,ticketPrice,image} = req.body;
+   
       const event = await eventModel.create({
 
         title,
@@ -62,7 +69,8 @@ export const CreateEvent = async (req,res)=>{
         date,
         location,
         category,
-        totalSeats:totalSeats,
+        totalSeats,
+        availableSeats:totalSeats,
         ticketPrice:ticketPrice || 0 ,
         image:image || '',
         createdBy:req.user.id
@@ -86,12 +94,13 @@ export const updateEvent = async (req,res)=>{
     const event = await eventModel.findByIdAndUpdate(req.params.id,req.body,{new:true});
 
     if(!event) {
-      return res.status(500).json({
-        message:"Server Error",error:error.message
+      return res.status(404).json({
+       message:"Event Not Found"
       })
     }
 
 
+     res.json(event)
 
   } catch (error) {
     res.status(500).json({

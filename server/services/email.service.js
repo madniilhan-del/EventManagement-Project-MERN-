@@ -23,6 +23,7 @@ transporter.verify(function(error,success){
 })
 
 
+
 export const sendEmail = async function (to,subject,text,html) {
   try {
 
@@ -70,8 +71,8 @@ export const sendBookingEmail = async (userEmail,username,eventTitle)=>{
 
 export const sendOTP = async (userEmail,otp,type)=>{
   try {
-     const title = type === 'account_verification' ? 'Verify Your Eventrix Account':'Eventrix Booking Verification';
-     const msg = type === 'account_verification' ? 'Please use the following OTP to verify Your new Eventrix account':'Please Use the following otp to verify and confirm your event booking';  
+     const title = type === 'account_verification' ? 'Verify Your EventHub Account':'EventHub Booking Verification';
+     const msg = type === 'account_verification' ? 'Please use the following OTP to verify Your new EventHub account':'Please Use the following otp to verify and confirm your event booking';  
 
      const mailOptions = {
         from: process.env.EMAIL_USER,
@@ -95,5 +96,6 @@ export const sendOTP = async (userEmail,otp,type)=>{
 
   } catch (error) {
     console.error('Error Sending OTP Email',error)
+    throw new Error("Failed to send OTP email");
   }
 };

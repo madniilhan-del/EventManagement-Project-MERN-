@@ -5,6 +5,8 @@ import cors from 'cors'
 import connectDB from './config/db.js'
 import morgan from 'morgan'
 import cookieParser from 'cookie-parser'
+import eventRouter from './routes/event.routes.js'
+import bookingRouter from './routes/booking.routes.js'
 dotenv.config()
 
 
@@ -12,7 +14,10 @@ dotenv.config()
 const app  = express(); 
 
 
-app.use(cors()) ; 
+app.use(cors({
+  origin:"http://localhost:5173",
+  credentials:true
+})) ; 
 app.use(cookieParser())
 app.use(morgan("dev"))
 app.use(express.json()); 
@@ -23,7 +28,16 @@ console.log(process.env.MONGODB_URL)
 /// routes 
 
 app.use('/api/auth',authRouter); 
+app.use('/api/events',eventRouter);
+app.use('/api/bookings',bookingRouter);
 
+
+app.use((err,req,res,next)=>{
+  res.status(err.statusCode || 500).json({
+    sucess:false,
+    message:err.message
+  });
+});
 
 
 connectDB()

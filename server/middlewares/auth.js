@@ -17,7 +17,7 @@ export const protect = async (req,res,next)=>{
     }
 
     const decoded = jwt.verify(token,appConfig.JWT_SECRET);
-    const user = await userModel.findById(decoded.id).select('password');
+    const user = await userModel.findById(decoded.id);
 
     if(!user){
       return res.status(404).json({
@@ -48,15 +48,20 @@ export const protect = async (req,res,next)=>{
 
 
 export const isAdmin = (req,res,next)=>{
+  
   if(req.user.role !== 'admin'){
     return res.status(403).json({
       sucess:false,
       message:"Access denied. Admin Only.",
     });
 
-    next();
+   
 
   }
+
+next(); /// admin hone par next time middleware/controller
+
+
 }
 
 
